@@ -1,0 +1,27 @@
+# The one job a PR waits for. Jobs queue for a runner far longer than they run, so everything a merge needs is in this
+# single Linux job, with the test suites one after another. Add checks as steps here, not as new jobs.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 26.x
+        cache: npm
+    - run: npm ci
+    - run: npm run build
+    - run: npm test
