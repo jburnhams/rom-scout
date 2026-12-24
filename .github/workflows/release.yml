@@ -12,7 +12,7 @@ jobs:
   bump-version:
     name: 'Bump Version on main'
     runs-on: ubuntu-latest
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' }}
 
     steps:
       - name: 'Checkout source code'

@@ -1,5 +1,5 @@
 # The one job a PR waits for. Jobs queue for a runner far longer than they run, so everything a merge needs is in this
-# single Linux job, with the test suites one after another. Add checks as steps here, not as new jobs.
+# single Linux job. Test suites run one after another. Add checks as steps here, not as new jobs.
 name: CI
 
 on:
@@ -16,6 +16,7 @@ concurrency:
 jobs:
   ci:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
