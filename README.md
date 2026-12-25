@@ -356,7 +356,7 @@ All hash calculations work in both browser (using Web Crypto API and pure JS) an
 
 ## Node.js Compatibility
 
-- Node.js 20.0.0 or higher
+- Node.js 26 or higher
 
 ## Development
 
